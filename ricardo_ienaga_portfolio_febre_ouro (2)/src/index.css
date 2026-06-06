@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+==========================================================================
+【AI HANDOVER NOTE】
+1. DESIGN PHILOSOPHY:
+   - Luxury Executive Minimalism: Este portfólio adota uma abordagem de minimalismo executivo premium, inspirado em agências internacionais de alto padrão como Pentagram, Collins e Mother Design. O objetivo é transmitir autoridade, sofisticação e experiência sênior através de uma paleta restrita e elegante.
+   - Visual Style: Dark Luxury com Physicality sutil. Fundo preto fosco (#0D0D0D) como base, com rim-light dourado discreto para criar profundidade e hierarquia visual. Animações cinematográficas suaves (ease-out curves) ao scroll, partículas sutis no hero, e transições elegantes entre seções.
+   - Rationale: Para um profissional de atendimento publicitário e branding com +10 anos em grandes agências (Publicis, Y&R, BETEC HAVAS), o design deve refletir o mesmo nível de excelência visual que as marcas premium que ele atendeu (Samsung, Apple, Itaú). O preto fosco cria contraste dramático, enquanto o dourado (#D4AF37 em OKLCH) adiciona um toque de prestígio sem ser ostensivo.
+
+2. TYPOGRAPHY:
+   - Serif Display (Cormorant Garamond): Escolhida para títulos e hero section. Esta fonte possui elegância clássica com proporções modernas, transmitindo sofisticação editorial e autoridade executiva. Perfeita para o nome "Ricardo Ienaga" em grande escala.
+   - Sans UI (Inter): Fonte corporativa moderna para corpo de texto, navegação e informações profissionais. Sua legibilidade excepcional e aparência neutra-profissional a tornam ideal para conteúdo extenso sobre experiências e competências.
+   - Mono (JetBrains Mono): Utilizada para detalhes técnicos, datas, métricas e tags de habilidades, adicionando um toque contemporâneo e precisão visual.
+
+3. COLOR SYSTEM:
+   - Brand Core: Dourado sofisticado (Hue ~85°, low chroma) como cor de destaque premium. Este dourado não é vibrante, mas sim um champagne elegante que funciona como rim-light em cards, borders e hover states.
+   - Mapping: --brand mapeia para --accent (dourado) e --ring (outline states). --primary permanece em tons de cinza claro para CTAs secundários, mantendo hierarquia visual clara.
+   - Semantic Colors: destructive em vermelho escuro sofisticado (Hue ~20°), success em verde esmeralda discreto (Hue ~155°), warning em âmbar suave (Hue ~50°). Todas com baixa saturação para manter elegância.
+   - Dark Mode First: Este projeto é dark-mode nativo. O background é preto fosco (L=0.08), foreground é off-white cremoso (L=0.95). Cards têm background ligeiramente elevado (L=0.12) com borders sutis em cinza escuro.
+
+4. USAGE GUIDE:
+   - Layout Type: Full-width cinematic com max-width containers (1400px) para conteúdo. Hero section ocupa 100vh com partículas animadas em canvas. Seções subsequentes usam grid assimétrico inspirado em Bento, mas com espaçamento generoso (80-120px entre seções).
+   - Effects Recommendations:
+     * backdrop-blur(12px) em cards de experiência profissional para criar profundidade
+     * box-shadow com rim-light dourado: 0 0 0 1px oklch(0.65 0.08 85), 0 8px 32px oklch(0 0 0 / 0.4)
+     * Hover states: transform: translateY(-4px) + intensificar rim-light
+     * Scroll-triggered animations: fade-in-up com stagger de 100ms entre elementos
+   - Typography Scale: Hero title 4.5rem (72px), Section titles 3rem (48px), Body 1.125rem (18px). Line-height generoso (1.6 para body, 1.2 para headings).
+   - Brand Logos Section: Grid de logos em grayscale com opacity 0.6, hover para opacity 1 + scale(1.05). Logos das marcas atendidas (Samsung, Apple, Itaú) devem ter tratamento premium.
+   - CTA Strategy: Botão primário com background dourado + texto preto, hover para lighten. Botão secundário com border dourado + texto dourado, hover para fill.
+   - Accessibility: Garantir contraste mínimo 7:1 (AAA) entre texto branco e fundo preto. Links e botões com estados de foco visíveis usando --ring (dourado).
+   - Mobile Responsiveness: Em mobile, reduzir hero title para 2.5rem, aumentar padding vertical entre seções, e converter timeline horizontal em vertical stack.
+==========================================================================
+*/
+
+:root {
+  /* Typography */
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: JetBrains Mono, 'Courier New', monospace;
+  
+  /* Radius */
+  --radius: 0.5rem;
+
+  /* Core UI Tokens */
+  --background: oklch(0.98 0.002 85);
+  --foreground: oklch(0.12 0.01 85);
+  --card: oklch(0.99 0.001 85);
+  --card-foreground: oklch(0.12 0.01 85);
+  --popover: oklch(0.99 0.001 85);
+  --popover-foreground: oklch(0.12 0.01 85);
+  --primary: oklch(0.35 0.02 85);
+  --primary-foreground: oklch(0.98 0.002 85);
+  --secondary: oklch(0.92 0.005 85);
+  --secondary-foreground: oklch(0.25 0.015 85);
+  --muted: oklch(0.94 0.004 85);
+  --muted-foreground: oklch(0.48 0.01 85);
+  --accent: oklch(0.65 0.08 85);
+  --accent-foreground: oklch(0.12 0.01 85);
+  --destructive: oklch(0.55 0.18 20);
+  --destructive-foreground: oklch(0.98 0.002 85);
+  --border: oklch(0.88 0.005 85);
+  --input: oklch(0.88 0.005 85);
+  --ring: oklch(0.65 0.08 85);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.65 0.08 85);
+  --chart-2: oklch(0.45 0.12 240);
+  --chart-3: oklch(0.55 0.15 155);
+  --chart-4: oklch(0.62 0.14 50);
+  --chart-5: oklch(0.52 0.16 320);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.96 0.003 85);
+  --sidebar-foreground: oklch(0.25 0.015 85);
+  --sidebar-primary: oklch(0.35 0.02 85);
+  --sidebar-primary-foreground: oklch(0.98 0.002 85);
+  --sidebar-accent: oklch(0.65 0.08 85);
+  --sidebar-accent-foreground: oklch(0.12 0.01 85);
+  --sidebar-border: oklch(0.88 0.005 85);
+  --sidebar-ring: oklch(0.65 0.08 85);
+}
+
+.dark {
+  --background: oklch(0.08 0.005 85);
+  --foreground: oklch(0.95 0.005 85);
+  --card: oklch(0.12 0.008 85);
+  --card-foreground: oklch(0.95 0.005 85);
+  --popover: oklch(0.10 0.006 85);
+  --popover-foreground: oklch(0.95 0.005 85);
+  --primary: oklch(0.75 0.04 85);
+  --primary-foreground: oklch(0.12 0.008 85);
+  --secondary: oklch(0.22 0.012 85);
+  --secondary-foreground: oklch(0.88 0.008 85);
+  --muted: oklch(0.18 0.01 85);
+  --muted-foreground: oklch(0.62 0.015 85);
+  --accent: oklch(0.68 0.10 85);
+  --accent-foreground: oklch(0.08 0.005 85);
+  --destructive: oklch(0.52 0.20 22);
+  --destructive-foreground: oklch(0.95 0.005 85);
+  --border: oklch(0.25 0.012 85);
+  --input: oklch(0.25 0.012 85);
+  --ring: oklch(0.68 0.10 85);
+  
+  /* Chart Tokens */
+  --chart-1: oklch(0.68 0.10 85);
+  --chart-2: oklch(0.58 0.16 240);
+  --chart-3: oklch(0.62 0.18 155);
+  --chart-4: oklch(0.68 0.16 50);
+  --chart-5: oklch(0.60 0.18 320);
+  
+  /* Sidebar Tokens */
+  --sidebar: oklch(0.10 0.006 85);
+  --sidebar-foreground: oklch(0.88 0.008 85);
+  --sidebar-primary: oklch(0.75 0.04 85);
+  --sidebar-primary-foreground: oklch(0.12 0.008 85);
+  --sidebar-accent: oklch(0.68 0.10 85);
+  --sidebar-accent-foreground: oklch(0.08 0.005 85);
+  --sidebar-border: oklch(0.25 0.012 85);
+  --sidebar-ring: oklch(0.68 0.10 85);
+}
+
+@theme inline {
+  /* Shadcn Core Mapping */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts Mapping */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Mapping */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans min-h-screen;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #0D0D0D;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-primary;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/20 rounded-full hover:bg-muted-foreground/40;
+  }
+}
